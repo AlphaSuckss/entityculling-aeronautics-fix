@@ -1,8 +1,8 @@
-package dev.alphasucks.ecsable.mixin;
+package dev.alphasucks.ecaerofix.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import dev.alphasucks.ecsable.SubLevelEntities;
+import dev.alphasucks.ecaerofix.SubLevelEntities;
 import dev.tr7zw.entityculling.access.Cullable;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
@@ -19,16 +19,26 @@ public abstract class ClientLevelMixin {
 
     // Wraps the whole method, Entity Culling's own injection included, so this always runs before its check.
     @WrapMethod(method = "tickNonPassenger")
-    private void entityculling_sable$tickEntitiesOnSubLevels(final Entity entity, final Operation<Void> original) {
-        if (!(entity instanceof final Cullable cullable) || !SubLevelEntities.isOnSubLevel(entity)) {
+    private void entityculling_aeronautics_fix$tickEntitiesOnSubLevels(final Entity entity, final Operation<Void> original) {
+        // Entity Culling skips a tick only when one of these flags is set; for every other entity (most of them, all
+        // those in view) this costs two field reads.
+        if (!(entity instanceof final Cullable cullable)) {
             original.call(entity);
             return;
         }
-        // Entity Culling ticks an entity only when it is neither culled nor out of the camera. Clear both for this
-        // tick, then put the culled flag back so drawing stays culled when the entity really is hidden.
         final boolean wasCulled = cullable.isCulled();
+        if (!wasCulled && !cullable.isOutOfCamera() || !SubLevelEntities.isOnSubLevel(entity)) {
+            original.call(entity);
+            return;
+        }
+        // Clear both flags for this tick so Entity Culling lets it run. "Out of camera" is Entity Culling's own
+        // per-frame flag, which it sets again during the tick. "Culled" comes from its culling thread and decides
+        // drawing, so it is put back afterwards; if that thread changes it meanwhile, its next pass (milliseconds
+        // later) corrects it.
         cullable.setOutOfCamera(false);
-        cullable.setCulled(false);
+        if (wasCulled) {
+            cullable.setCulled(false);
+        }
         try {
             original.call(entity);
         } finally {

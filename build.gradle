@@ -4,8 +4,8 @@ plugins {
 }
 
 version = "${mod_version}+neoforge-${minecraft_version}"
-group = 'dev.alphasucks.ecsable'
-base { archivesName = 'entityculling-sable-compat' }
+group = 'dev.alphasucks.ecaerofix'
+base { archivesName = 'entityculling-aeronautics-fix' }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
