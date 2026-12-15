@@ -2,7 +2,7 @@
 
 Makes [Entity Culling](https://modrinth.com/mod/entityculling) work with [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) ships, and anything else built on [Sable](https://modrinth.com/mod/sable).
 
-Without it, players and mobs riding a moving ship get left behind in mid-air when you are not looking at them, then vanish, or keep popping in and out. See [ryanhcode/sable#1107](https://github.com/ryanhcode/sable/issues/1107) and [tr7zw/EntityCulling#299](https://github.com/tr7zw/EntityCulling/issues/299).
+Without it, players and mobs riding a moving ship get left behind in mid-air when you are not looking at them, then vanish, or keep popping in and out.
 
 ## Why it happens
 
