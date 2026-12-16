@@ -9,7 +9,6 @@ base { archivesName = 'entityculling-aeronautics-fix' }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-// An empty source set: with -Pcompat=none the dev runs use it, so they start without this mod (to see the bug).
 def withCompat = project.findProperty('compat')?.toString() != 'none'
 sourceSets { bare }
 
@@ -25,7 +24,6 @@ neoForge {
         mappingsVersion = project.parchment_mappings_version
         minecraftVersion = project.parchment_minecraft_version
     }
-    // Dev server 127.0.0.1:25661 (RCON 25662) and two clients, Tester and Watcher, that join it.
     runs {
         client {
             client()
@@ -57,7 +55,6 @@ neoForge {
 neoForge.addModdingDependenciesTo(sourceSets.bare)
 
 dependencies {
-    // Sable Companion (MIT) is Sable's public API; Sable ships it.
     compileOnly "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:${sable_companion_version}"
     compileOnly "maven.modrinth:sable:${sable_version}"
     compileOnly "maven.modrinth:entityculling:${entityculling_version}"
@@ -86,7 +83,6 @@ dependencies {
 }
 def testModsTask = { String name, Configuration mods, String dir ->
     tasks.register(name) {
-        // Not a Sync: Gradle skips a Sync with nothing to copy, which would leave the last run's mods in place.
         outputs.upToDateWhen { false }
         doLast {
             delete fileTree(dir) { include '*.jar' }

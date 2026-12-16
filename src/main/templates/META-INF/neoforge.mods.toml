@@ -10,7 +10,6 @@ displayName="${mod_name}"
 authors="${mod_author}"
 displayURL="${source_url}"
 description='''${mod_description}'''
-# Client-side only: servers do not need it, and it never stops anyone from joining.
 displayTest="IGNORE_ALL_VERSION"
 
 [[mixins]]
